@@ -1,14 +1,15 @@
-FROM --platform=linux/amd64 ubuntu:20.04 as builder
+FROM ubuntu:20.04 AS builder
 
 RUN apt-get update
 RUN DEBIAN_FRONTEND=noninteractive apt-get install -y automake libtool pkg-config build-essential gperf flex bison texinfo git
 
 COPY . /repo
 WORKDIR /repo
+RUN touch configure.ac Makefile.am aclocal.m4 configure Makefile.in
 RUN autoreconf -i
-RUN ./configure --prefix=/install
+RUN ./configure --prefix=/install --disable-maintainer-mode
 RUN make -j8
 RUN make install
 
-FROM ubuntu:20.04 as package
+FROM ubuntu:20.04 AS package
 COPY --from=builder /repo/src/dsort /
