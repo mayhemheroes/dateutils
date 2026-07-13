@@ -1,0 +1,5 @@
+project: dateutils
+target: dsort
+
+cmds:
+  - cmd: /mayhem/dsort
